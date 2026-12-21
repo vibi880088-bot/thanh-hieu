@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanh Hiếu – Thiết kế kệ trưng bày & hộp trang sức cao cấp</title>
+<meta name="description" content="Công ty Thiết kế Thanh Hiếu: hộp trang sức, kệ trưng bày nhẫn, tủ kính, kệ son phấn cao cấp. Nhận làm theo yêu cầu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --nen:#faf8f5;      /* màu nền */
+    --chu:#1c1a17;      /* màu chữ chính */
+    --phu:#6f6a62;      /* màu chữ phụ */
+    --vang:#b08d57;     /* màu vàng nhấn */
+    --vien:#ebe6de;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--nen);color:var(--chu);line-height:1.6}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .khung{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ===== Thanh menu ===== */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,248,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+  header .khung{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:700;font-size:20px;letter-spacing:.5px}
+  .logo span{color:var(--vang)}
+  nav{display:flex;gap:28px;align-items:center}
+  nav a{font-size:15px;color:var(--phu)}
+  nav a:hover{color:var(--chu)}
+  .nut{display:inline-flex;align-items:center;gap:8px;background:var(--chu);color:#fff;padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
+  .nut:hover{background:var(--vang)}
+  .nut-vien{background:transparent;color:var(--chu);border:1px solid var(--chu)}
+  .nut-vien:hover{background:var(--chu);color:#fff}
+
+  /* ===== Đầu trang ===== */
+  .dau{padding:70px 0 80px}
+  .dau .khung{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+  .nhan{display:inline-block;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--vang);font-weight:600;margin-bottom:16px}
+  .dau h1{font-size:clamp(34px,5vw,58px);line-height:1.12;font-weight:700;margin-bottom:20px}
+  .dau p{font-size:18px;color:var(--phu);max-width:520px;margin-bottom:32px}
+  .dau .cac-nut{display:flex;gap:12px;flex-wrap:wrap}
+  .dau .anh{border-radius:28px;overflow:hidden;background:#fff;aspect-ratio:4/5}
+  .dau .anh img{width:100%;height:100%;object-fit:cover}
+
+  /* ===== Tiêu đề mục ===== */
+  section{padding:80px 0}
+  .tieu-de{text-align:center;margin-bottom:40px}
+  .tieu-de h2{font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.2;margin-bottom:10px}
+  .tieu-de p{color:var(--phu);font-size:17px}
+
+  /* ===== Bộ lọc ===== */
+  .loc{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+  .loc button{font:inherit;font-size:15px;border:1px solid var(--vien);background:#fff;color:var(--phu);padding:9px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+  .loc button:hover{border-color:var(--chu);color:var(--chu)}
+  .loc button.chon{background:var(--chu);border-color:var(--chu);color:#fff}
+
+  /* ===== Lưới sản phẩm ===== */
+  .luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 28px}
+  .the{cursor:pointer}
+  .the .hinh{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#eee}
+  .the .hinh img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .the:hover .hinh img{transform:scale(1.05)}
+  .the h3{font-size:18px;font-weight:600;margin-top:14px}
+  .the small{color:var(--vang);font-size:13px;font-weight:500}
+
+  /* ===== Giới thiệu ===== */
+  .gioi-thieu{background:#fff;border-top:1px solid var(--vien);border-bottom:1px solid var(--vien)}
+  .gioi-thieu .khung{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .gioi-thieu h2{font-size:clamp(28px,4vw,40px);line-height:1.2;margin-bottom:18px}
+  .gioi-thieu p{color:var(--phu);font-size:17px;margin-bottom:14px}
+  .diem{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .diem div{background:var(--nen);border-radius:18px;padding:22px}
+  .diem b{display:block;font-size:16px;margin-bottom:4px}
+  .diem span{color:var(--phu);font-size:14px}
+
+  /* ===== Liên hệ ===== */
+  .lien-he{text-align:center}
+  .hop-lien-he{background:var(--chu);color:#fff;border-radius:32px;padding:60px 24px}
+  .hop-lien-he h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+  .hop-lien-he p{color:#c9c3b9;font-size:17px;margin-bottom:30px}
+  .hop-lien-he .nut{background:var(--vang);font-size:17px;padding:14px 30px}
+  .hop-lien-he .nut:hover{background:#fff;color:var(--chu)}
+  .sdt{margin-top:18px;color:#c9c3b9}
+  .sdt a{color:#fff;font-weight:600}
+
+  footer{text-align:center;padding:30px 0 40px;color:var(--phu);font-size:14px}
+
+  /* ===== Nút Zalo nổi ===== */
+  .zalo-noi{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#0068ff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,104,255,.4);animation:nhip 2s infinite}
+  @keyframes nhip{0%,100%{box-shadow:0 0 0 0 rgba(0,104,255,.5)}50%{box-shadow:0 0 0 12px rgba(0,104,255,0)}}
+
+  /* ===== Xem ảnh lớn ===== */
+  .xem-lon{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+  .xem-lon.mo{display:flex}
+  .xem-lon img{max-height:80vh;max-width:92vw;border-radius:12px}
+  .xem-lon p{color:#fff;margin-top:14px;font-size:17px}
+  .xem-lon .dong{position:absolute;top:16px;right:22px;color:#fff;font-size:36px;cursor:pointer;line-height:1}
+
+  /* ===== Điện thoại & máy tính bảng ===== */
+  @media (max-width:900px){
+    .dau .khung,.gioi-thieu .khung{grid-template-columns:1fr;gap:36px}
+    .dau{padding:40px 0 60px}
+    .luoi{grid-template-columns:repeat(2,1fr);gap:24px 16px}
+    nav a:not(.nut){display:none}
+  }
+  @media (max-width:560px){
+    .luoi{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .diem{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="khung">
+    <a href="#" class="logo">THANH <span>HIẾU</span></a>
+    <nav>
+      <a href="#san-pham">Sản phẩm</a>
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#lien-he">Liên hệ</a>
+      <a href="https://zalo.me/0989286834" target="_blank" class="nut">Nhắn Zalo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== ĐẦU TRANG ===== -->
+<div class="dau">
+  <div class="khung">
+    <div>
+      <span class="nhan">Công ty Thiết kế Thanh Hiếu</span>
+      <h1>Kệ trưng bày &amp; hộp trang sức cao cấp</h1>
+      <p>Thiết kế và sản xuất hộp trang sức, kệ trưng bày nhẫn, tủ kính, kệ son phấn. Nhận làm theo mẫu và kích thước riêng của từng cửa hàng.</p>
+      <div class="cac-nut">
+        <a href="#san-pham" class="nut">Xem sản phẩm</a>
+        <a href="https://zalo.me/0989286834" target="_blank" class="nut nut-vien">Tư vấn qua Zalo</a>
+      </div>
+    </div>
+    <div class="anh"><img src="anh/mau-6.webp" alt="Kệ trưng bày mỹ phẩm vàng hồng"></div>
+  </div>
+</div>
+
+<!-- ===== SẢN PHẨM ===== -->
+<section id="san-pham">
+  <div class="khung">
+    <div class="tieu-de">
+      <h2>Sản phẩm của chúng tôi</h2>
+      <p>Bấm vào ảnh để xem lớn.</p>
+    </div>
+    <div class="loc" id="loc"></div>
+    <div class="luoi" id="luoi"></div>
+  </div>
+</section>
+
+<!-- ===== GIỚI THIỆU ===== -->
+<section id="gioi-thieu" class="gioi-thieu">
+  <div class="khung">
+    <div>
+      <span class="nhan">Về chúng tôi</span>
+      <h2>Làm kỹ từng chi tiết, đúng ý từng cửa hàng.</h2>
+      <p>Thanh Hiếu là xưởng thiết kế nhỏ chuyên đồ trưng bày cho tiệm vàng bạc, trang sức và mỹ phẩm.</p>
+      <p>Bạn gửi ý tưởng, ảnh mẫu hoặc kích thước. Chúng tôi lên bản vẽ, báo giá và sản xuất trọn gói.</p>
+    </div>
+    <div class="diem">
+      <div><b>Làm theo yêu cầu</b><span>Kích thước, màu sắc, logo theo cửa hàng</span></div>
+      <div><b>Vật liệu cao cấp</b><span>Gỗ, kính cường lực, inox mạ vàng, nhung</span></div>
+      <div><b>Đèn LED</b><span>Làm nổi bật trang sức và mỹ phẩm</span></div>
+      <div><b>Tư vấn miễn phí</b><span>Nhắn Zalo để được báo giá nhanh</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIÊN HỆ ===== -->
+<section id="lien-he" class="lien-he">
+  <div class="khung">
+    <div class="hop-lien-he">
+      <h2>Cần tư vấn hoặc báo giá?</h2>
+      <p>Gửi ảnh mẫu hoặc ý tưởng qua Zalo, chúng tôi phản hồi sớm nhất.</p>
+      <a href="https://zalo.me/0989286834" target="_blank" class="nut">Nhắn Zalo ngay</a>
+      <div class="sdt">Hoặc gọi: <a href="tel:0989286834">0989 286 834</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Công ty Thiết kế Thanh Hiếu · Zalo 0989 286 834</footer>
+
+<a href="https://zalo.me/0989286834" target="_blank" class="zalo-noi" aria-label="Nhắn Zalo">Zalo</a>
+
+<div class="xem-lon" id="xemLon">
+  <span class="dong">&times;</span>
+  <img id="anhLon" src="" alt="">
+  <p id="tenLon"></p>
+</div>
+
+<script>
+/* =========================================================
+   DANH SÁCH SẢN PHẨM
+   Muốn thêm sản phẩm: chép ảnh vào thư mục "anh",
+   rồi thêm 1 dòng giống mẫu bên dưới.
+   loai phải là 1 trong: "Hộp trang sức", "Kệ nhẫn", "Tủ kính", "Kệ son phấn"
+   ========================================================= */
+const sanPham = [
+  { ten: "Quầy mỹ phẩm đen viền vàng",      loai: "Kệ son phấn",   anh: "anh/mau-1.jpg" },
+  { ten: "Kệ son đảo trung tâm",            loai: "Kệ son phấn",   anh: "anh/mau-2.jpg" },
+  { ten: "Kệ trang điểm mặt nghiêng",       loai: "Kệ son phấn",   anh: "anh/mau-3.jpg" },
+  { ten: "Kệ son phấn đứng nhiều tầng",     loai: "Kệ son phấn",   anh: "anh/mau-4.jpg" },
+  { ten: "Tủ mỹ phẩm hồng có đèn LED",      loai: "Kệ son phấn",   anh: "anh/mau-5.jpg" },
+  { ten: "Kệ vàng hồng mái vòm",            loai: "Kệ son phấn",   anh: "anh/mau-6.webp" },
+
+  // Ảnh miễn phí từ Unsplash, dùng tạm. Có ảnh thật thì thay.
+  { ten: "Hộp trang sức da chần bông",      loai: "Hộp trang sức", anh: "https://images.unsplash.com/photo-1780745167657-9144974347c4?w=900&q=80" },
+  { ten: "Hộp trang sức nhiều ngăn",        loai: "Hộp trang sức", anh: "https://images.unsplash.com/photo-1769116416641-e714b71851e8?w=900&q=80" },
+  { ten: "Khay nhung trưng bày nhẫn",       loai: "Kệ nhẫn",       anh: "https://images.unsplash.com/photo-1708221269975-cc31682c7fc4?w=900&q=80" },
+  { ten: "Khay nhẫn nhiều hàng",            loai: "Kệ nhẫn",       anh: "https://images.unsplash.com/photo-1638208170417-2464f9699df1?w=900&q=80" },
+  { ten: "Tủ kính trưng bày trang sức",     loai: "Tủ kính",       anh: "https://images.unsplash.com/photo-1650389236412-e7413cbcf2fe?w=900&q=80" },
+  { ten: "Kệ kính trang sức & phụ kiện",    loai: "Tủ kính",       anh: "https://images.unsplash.com/photo-1775021723698-b9afeaa084d1?w=900&q=80" },
+];
+
+/* ===== Phần dưới đây không cần sửa ===== */
+const cacLoai = ["Tất cả", "Hộp trang sức", "Kệ nhẫn", "Tủ kính", "Kệ son phấn"];
+const loc = document.getElementById("loc");
+const luoi = document.getElementById("luoi");
+
+function hienThi(loai){
+  luoi.innerHTML = "";
+  sanPham.filter(sp => loai === "Tất cả" || sp.loai === loai).forEach(sp => {
+    const the = document.createElement("div");
+    the.className = "the";
+    the.innerHTML = `<div class="hinh"><img src="${sp.anh}" alt="${sp.ten}" loading="lazy"></div>
+                     <small>${sp.loai}</small><h3>${sp.ten}</h3>`;
+    the.onclick = () => moAnh(sp);
+    luoi.appendChild(the);
+  });
+}
+
+cacLoai.forEach((loai, i) => {
+  const nut = document.createElement("button");
+  nut.textContent = loai;
+  if (i === 0) nut.classList.add("chon");
+  nut.onclick = () => {
+    loc.querySelectorAll("button").forEach(b => b.classList.remove("chon"));
+    nut.classList.add("chon");
+    hienThi(loai);
+  };
+  loc.appendChild(nut);
+});
+hienThi("Tất cả");
+
+const xemLon = document.getElementById("xemLon");
+function moAnh(sp){
+  document.getElementById("anhLon").src = sp.anh;
+  document.getElementById("tenLon").textContent = sp.ten;
+  xemLon.classList.add("mo");
+}
+xemLon.onclick = () => xemLon.classList.remove("mo");
+document.addEventListener("keydown", e => { if (e.key === "Escape") xemLon.classList.remove("mo"); });
+</script>
+</body>
+</html>
