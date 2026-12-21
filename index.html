@@ -57,6 +57,13 @@
   .loc button:hover{border-color:var(--chu);color:var(--chu)}
   .loc button.chon{background:var(--chu);border-color:var(--chu);color:#fff}
 
+  /* ===== Nút chuyển trang ===== */
+  .phan-trang{display:flex;justify-content:center;gap:10px;margin-top:48px}
+  .phan-trang button{font:inherit;font-size:15px;width:42px;height:42px;border-radius:50%;border:1px solid var(--vien);background:#fff;color:var(--chu);cursor:pointer;transition:.2s}
+  .phan-trang button:hover:not(:disabled){border-color:var(--chu)}
+  .phan-trang button.chon{background:var(--chu);border-color:var(--chu);color:#fff;font-weight:600}
+  .phan-trang button:disabled{opacity:.35;cursor:default}
+
   /* ===== Lưới sản phẩm ===== */
   .luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 28px}
   .the{cursor:pointer}
@@ -152,6 +159,7 @@
     </div>
     <div class="loc" id="loc"></div>
     <div class="luoi" id="luoi"></div>
+    <div class="phan-trang" id="phanTrang"></div>
   </div>
 </section>
 
@@ -229,14 +237,25 @@ const sanPham = [
   { ten: "Kệ son phấn đứng nhiều tầng ", loai: "Kệ son phấn", anh: "https://i.imgur.com/OIZrCDI.jpeg" },
 ];
 
-/* ===== Phần dưới đây không cần sửa ===== */
+/* Số sản phẩm mỗi trang (nên là bội số của 3: 6, 9, 12...) */
+const soMoiTrang = 9;
+
+/* Các nút lọc (thứ tự trên web) */
 const cacLoai = ["Tất cả", "Hộp trang sức", "Kệ nhẫn", "Tủ kính", "Kệ son phấn"];
+
+/* ===== Phần dưới đây không cần sửa ===== */
 const loc = document.getElementById("loc");
 const luoi = document.getElementById("luoi");
+const phanTrang = document.getElementById("phanTrang");
 
-function hienThi(loai){
+function hienThi(loai, trang = 1){
+  // .trim() bỏ dấu cách thừa ở đầu/cuối, để "Tủ kính " vẫn khớp "Tủ kính"
+  const danhSach = sanPham.filter(sp => loai === "Tất cả" || sp.loai.trim() === loai);
+  const tongTrang = Math.max(1, Math.ceil(danhSach.length / soMoiTrang));
+  trang = Math.min(Math.max(1, trang), tongTrang);
+
   luoi.innerHTML = "";
-  sanPham.filter(sp => loai === "Tất cả" || sp.loai === loai).forEach(sp => {
+  danhSach.slice((trang - 1) * soMoiTrang, trang * soMoiTrang).forEach(sp => {
     const the = document.createElement("div");
     the.className = "the";
     the.innerHTML = `<div class="hinh"><img src="${sp.anh}" alt="${sp.ten}" loading="lazy"></div>
@@ -244,6 +263,24 @@ function hienThi(loai){
     the.onclick = () => moAnh(sp);
     luoi.appendChild(the);
   });
+
+  // Vẽ nút ‹ 1 2 3 ›  (chỉ 1 trang thì ẩn đi)
+  phanTrang.innerHTML = "";
+  if (tongTrang <= 1) return;
+  const taoNut = (chu, soTrang, chon, khoa) => {
+    const b = document.createElement("button");
+    b.textContent = chu;
+    if (chon) b.classList.add("chon");
+    b.disabled = khoa;
+    b.onclick = () => {
+      hienThi(loai, soTrang);
+      document.getElementById("san-pham").scrollIntoView({ behavior: "smooth" });
+    };
+    phanTrang.appendChild(b);
+  };
+  taoNut("‹", trang - 1, false, trang === 1);
+  for (let i = 1; i <= tongTrang; i++) taoNut(i, i, i === trang, false);
+  taoNut("›", trang + 1, false, trang === tongTrang);
 }
 
 cacLoai.forEach((loai, i) => {
